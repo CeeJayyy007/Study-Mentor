@@ -1,181 +1,331 @@
-import { useState } from 'react';
-import reactLogo from './assets/react.svg';
-import viteLogo from '/vite.svg';
 import { ThemeToggle } from './components/theme-toggle';
 import { useTheme } from './components/theme-provider';
 
 function App() {
-  const [count, setCount] = useState(0);
   const { theme } = useTheme();
+  console.log('Current theme:', theme);
 
   return (
-    <div className="min-h-screen bg-bg-primary text-text-primary">
-      {/* Header with theme toggle */}
-      <header className="nav-top flex justify-between items-center">
-        <h1 className="text-2xl font-bold text-text-primary">Study Mentor</h1>
-        <div className="flex items-center gap-4">
-          <span className="text-sm text-text-secondary">Theme: {theme}</span>
-          <ThemeToggle />
+    <div className="min-h-screen bg-bg-primary">
+      {/* Top Navigation */}
+      <nav className="nav-top">
+        <div className="flex items-center justify-between">
+          <div className="flex items-center gap-8">
+            <h1 className="text-2xl font-bold text-nav-text">Study Mentor</h1>
+            <div className="flex items-center gap-6">
+              <a href="#" className="nav-item">
+                <span>📚</span>
+                Learning Plan
+              </a>
+              <a href="#" className="nav-item">
+                <span>👥</span>
+                People
+              </a>
+              <a href="#" className="nav-item">
+                <span>⏰</span>
+                Schedule
+              </a>
+              <a href="#" className="nav-item">
+                <span>📅</span>
+                Calendar
+              </a>
+              <a href="#" className="nav-item">
+                <span>⚡</span>
+                Dashboard
+              </a>
+            </div>
+          </div>
+          <div className="flex items-center gap-4">
+            <ThemeToggle />
+            <div className="flex items-center gap-3">
+              <div className="avatar large">👤</div>
+              <div>
+                <p className="text-nav-text font-medium">John Doe</p>
+                <p className="text-nav-text/70 text-sm">john@example.com</p>
+              </div>
+            </div>
+          </div>
         </div>
-      </header>
+      </nav>
 
-      {/* Main content */}
-      <main className="container mx-auto py-8">
-        <div className="text-center space-y-8">
-          {/* Logo section */}
-          <div className="flex justify-center gap-8 animate-fade-in">
-            <a
-              href="https://vite.dev"
-              target="_blank"
-              rel="noopener noreferrer"
-              className="transition-transform hover:scale-105"
-            >
-              <img src={viteLogo} className="logo" alt="Vite logo" />
-            </a>
-            <a
-              href="https://react.dev"
-              target="_blank"
-              rel="noopener noreferrer"
-              className="transition-transform hover:scale-105"
-            >
-              <img src={reactLogo} className="logo react" alt="React logo" />
-            </a>
+      {/* Main Content */}
+      <div className="main-content">
+        <div className="flex gap-6">
+          {/* Left Sidebar */}
+          <div className="sidebar-left">
+            <div className="sidebar-icon active">👤</div>
+            <div className="sidebar-icon">☰</div>
+            <div className="sidebar-icon">⚡</div>
           </div>
 
-          {/* Main heading */}
-          <h1 className="text-4xl font-bold text-text-primary animate-slide-up">
-            Welcome to Study Mentor
-          </h1>
-
-          <p className="text-lg text-text-secondary max-w-2xl mx-auto animate-fade-in">
-            Your AI-powered learning companion designed to make studying more
-            effective, engaging, and personalized.
-          </p>
-
-          {/* Feature cards */}
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-6 max-w-4xl mx-auto">
-            <div className="card-feature animate-scale-in">
-              <div className="w-12 h-12 bg-accent-blue rounded-lg mx-auto mb-4 flex items-center justify-center">
-                <span className="text-2xl">💬</span>
-              </div>
-              <h3 className="text-xl font-semibold mb-2">AI Chat</h3>
-              <p className="text-sm text-text-secondary">
-                Get instant help with your questions and explanations tailored
-                to your learning style.
-              </p>
-            </div>
-
-            <div
-              className="card-feature animate-scale-in"
-              style={{ animationDelay: '0.1s' }}
-            >
-              <div className="w-12 h-12 bg-accent-green rounded-lg mx-auto mb-4 flex items-center justify-center">
-                <span className="text-2xl">📚</span>
-              </div>
-              <h3 className="text-xl font-semibold mb-2">Smart Quizzes</h3>
-              <p className="text-sm text-text-secondary">
-                Test your knowledge with adaptive quizzes that adjust to your
-                progress.
-              </p>
-            </div>
-
-            <div
-              className="card-feature animate-scale-in"
-              style={{ animationDelay: '0.2s' }}
-            >
-              <div className="w-12 h-12 bg-accent-purple rounded-lg mx-auto mb-4 flex items-center justify-center">
-                <span className="text-2xl">📊</span>
-              </div>
-              <h3 className="text-xl font-semibold mb-2">Progress Tracking</h3>
-              <p className="text-sm text-text-secondary">
-                Monitor your learning journey with detailed analytics and
-                insights.
-              </p>
-            </div>
-          </div>
-
-          {/* Interactive demo card */}
-          <div className="card max-w-md mx-auto animate-slide-up">
-            <h2 className="text-2xl font-semibold mb-4">Try It Out</h2>
-            <button
-              onClick={() => setCount(count => count + 1)}
-              className="btn-primary w-full mb-4"
-            >
-              Click count: {count}
-            </button>
-            <p className="text-sm text-text-secondary">
-              Edit{' '}
-              <code className="bg-bg-secondary px-1 rounded text-xs">
-                src/App.tsx
-              </code>{' '}
-              and save to test HMR
-            </p>
-          </div>
-
-          {/* Typography showcase */}
-          <div className="card max-w-2xl mx-auto animate-fade-in">
-            <h2 className="text-2xl font-semibold mb-6">
-              Design System Typography
-            </h2>
-            <div className="space-y-4 text-left">
-              <div>
-                <h1 className="text-4xl font-bold mb-2">
-                  Heading 1 - Page Title
-                </h1>
-                <p className="text-sm text-text-secondary">
-                  36px, Bold, Tight line height
-                </p>
-              </div>
-              <div>
-                <h2 className="text-3xl font-semibold mb-2">
-                  Heading 2 - Section Title
+          <div className="flex-1 grid grid-cols-1 lg:grid-cols-3 gap-8">
+            {/* Left Column - Learning Plan */}
+            <div className="lg:col-span-2 space-y-6">
+              <div className="flex items-center justify-between">
+                <h2 className="text-3xl font-bold text-text-primary">
+                  My Learning Plan ⏰
                 </h2>
-                <p className="text-sm text-text-secondary">
-                  30px, Semibold, Snug line height
-                </p>
               </div>
-              <div>
-                <h3 className="text-2xl font-semibold mb-2">
-                  Heading 3 - Subsection
-                </h3>
-                <p className="text-sm text-text-secondary">
-                  24px, Semibold, Snug line height
-                </p>
+
+              {/* Search Bar */}
+              <div className="flex items-center gap-4">
+                <input
+                  type="text"
+                  placeholder="Search courses..."
+                  className="search-bar flex-1"
+                />
               </div>
-              <div>
-                <h4 className="text-xl font-medium mb-2">
-                  Heading 4 - Card Title
-                </h4>
-                <p className="text-sm text-text-secondary">
-                  20px, Medium, Normal line height
-                </p>
+
+              {/* Summary Cards */}
+              <div className="grid grid-cols-3 gap-4">
+                <div className="summary-card">
+                  <div className="text-3xl font-bold text-text-primary">26</div>
+                  <div className="text-sm text-text-secondary">Total</div>
+                </div>
+                <div className="summary-card completed">
+                  <div className="text-3xl font-bold text-text-primary">2</div>
+                  <div className="text-sm text-text-secondary">
+                    Completed 🎉
+                  </div>
+                </div>
+                <div className="summary-card upcoming">
+                  <div className="text-3xl font-bold text-text-primary">23</div>
+                  <div className="text-sm text-text-secondary">Upcoming</div>
+                </div>
               </div>
-              <div>
-                <p className="text-base mb-2">
-                  Body text - Default paragraph style with loose line height for
-                  optimal readability.
-                </p>
-                <p className="text-sm text-text-secondary">
-                  16px, Normal, Loose line height
-                </p>
+
+              {/* Course Cards */}
+              <div className="space-y-4">
+                <div className="course-card completed">
+                  <div className="flex items-start justify-between">
+                    <div className="flex-1">
+                      <h3 className="text-lg font-semibold text-text-primary mb-2">
+                        Medical Terminology
+                      </h3>
+                      <p className="text-text-secondary text-sm mb-3">
+                        Learn basic medical language for effective
+                        communication.
+                      </p>
+                      <div className="status-badge status-completed">
+                        ✅ Completed ✨
+                      </div>
+                    </div>
+                    <div className="flex items-center gap-2">
+                      <span className="text-accent-green">+</span>
+                      <span className="text-text-tertiary">⋯</span>
+                      <span className="text-text-tertiary">✕</span>
+                      <span className="text-accent-green">✓</span>
+                    </div>
+                  </div>
+                </div>
+
+                <div className="progress-line"></div>
+
+                <div className="course-card active">
+                  <div className="flex items-start justify-between">
+                    <div className="flex-1">
+                      <h3 className="text-lg font-semibold text-text-primary mb-2">
+                        Pharmacology Basics
+                      </h3>
+                      <p className="text-text-secondary text-sm mb-3">
+                        Learn basic medical language for effective
+                        communication.
+                      </p>
+                      <div className="status-badge status-active">
+                        ⏱️ Watching 00:30
+                      </div>
+                    </div>
+                    <div className="flex items-center gap-2">
+                      <div className="w-12 h-12 bg-bg-secondary rounded-full flex items-center justify-center border border-border-light">
+                        ▶️
+                      </div>
+                      <div className="flex -space-x-2">
+                        <div className="avatar">👤</div>
+                        <div className="avatar">👤</div>
+                        <div className="avatar">👤</div>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+
+                <div className="progress-line"></div>
+
+                <div className="course-card completed">
+                  <div className="flex items-start justify-between">
+                    <div className="flex-1">
+                      <h3 className="text-lg font-semibold text-text-primary mb-2">
+                        Anatomy and Physiology
+                      </h3>
+                      <p className="text-text-secondary text-sm mb-3">
+                        Understand the structure and function of the human body.
+                      </p>
+                      <div className="status-badge status-completed">
+                        ✅ Completed ✨
+                      </div>
+                    </div>
+                    <div className="flex items-center gap-2">
+                      <span className="text-accent-green">🧠</span>
+                      <span className="text-text-tertiary">⋯</span>
+                      <span className="text-text-tertiary">✕</span>
+                      <span className="text-accent-green">✓</span>
+                    </div>
+                  </div>
+                </div>
+
+                <div className="progress-line"></div>
+
+                <div className="course-card upcoming">
+                  <div className="flex items-start justify-between">
+                    <div className="flex-1">
+                      <h3 className="text-lg font-semibold text-text-primary mb-2">
+                        Medical Ethics and Professionalism
+                      </h3>
+                      <p className="text-text-secondary text-sm mb-3">
+                        Understand ethical principles and professionalism in
+                        healthcare.
+                      </p>
+                      <div className="status-badge status-upcoming">
+                        ⏰ Upcoming
+                      </div>
+                    </div>
+                    <div className="flex items-center gap-2">
+                      <span className="text-text-tertiary">🔒</span>
+                      <span className="text-text-tertiary">⋯</span>
+                    </div>
+                  </div>
+                </div>
+
+                <div className="progress-line"></div>
+
+                <div className="course-card upcoming">
+                  <div className="flex items-start justify-between">
+                    <div className="flex-1">
+                      <h3 className="text-lg font-semibold text-text-primary mb-2">
+                        Disease Pathophysiology
+                      </h3>
+                      <p className="text-text-secondary text-sm mb-3">
+                        Study the cellular and molecular basis of common
+                        diseases.
+                      </p>
+                      <div className="status-badge status-upcoming">
+                        ⏰ Upcoming
+                      </div>
+                    </div>
+                    <div className="flex items-center gap-2">
+                      <div className="relative">
+                        <span className="text-text-tertiary">🔔</span>
+                        <span className="absolute -top-1 -right-1 bg-accent-red text-white text-xs rounded-full w-5 h-5 flex items-center justify-center">
+                          29
+                        </span>
+                      </div>
+                      <div className="flex flex-col gap-1">
+                        <button className="w-6 h-6 bg-bg-secondary border border-border-light rounded text-text-tertiary text-xs">
+                          +
+                        </button>
+                        <button className="w-6 h-6 bg-bg-secondary border border-border-light rounded text-text-tertiary text-xs">
+                          -
+                        </button>
+                      </div>
+                      <span className="text-text-tertiary">🔒</span>
+                    </div>
+                  </div>
+                </div>
               </div>
-              <div>
-                <p className="text-sm text-text-secondary">
-                  Small text for captions and secondary information.
-                </p>
-                <p className="text-xs text-text-tertiary">
-                  14px, Normal, Relaxed line height
-                </p>
+            </div>
+
+            {/* Right Column - Events */}
+            <div className="space-y-6">
+              <h2 className="text-3xl font-bold text-text-primary">
+                My Events 😊
+              </h2>
+
+              <div className="space-y-4">
+                <div className="event-card">
+                  <div className="flex items-start justify-between mb-3">
+                    <div className="avatar">👤</div>
+                    <span className="text-text-secondary text-sm">
+                      Tu, 25.03
+                    </span>
+                  </div>
+                  <h3 className="text-lg font-semibold text-text-primary mb-2">
+                    Webinar
+                  </h3>
+                  <p className="text-text-secondary text-sm mb-3">
+                    Understanding medical research, critical appraisal skills,
+                    and applying evidence-based guidelines in practice
+                  </p>
+                  <button className="status-badge status-active">
+                    ⏰ Start at 12:30
+                  </button>
+                </div>
+
+                <div className="event-card purple">
+                  <div className="flex items-start justify-between mb-3">
+                    <div className="text-accent-purple">🎵</div>
+                    <span className="text-text-secondary text-sm">
+                      We, 26.03
+                    </span>
+                  </div>
+                  <h3 className="text-lg font-semibold text-text-primary mb-2">
+                    Lesson
+                  </h3>
+                  <p className="text-text-secondary text-sm">
+                    Overview of healthcare delivery systems, health policy, and
+                    their impact on patient care.
+                  </p>
+                </div>
+
+                <div className="event-card">
+                  <div className="flex items-start justify-between mb-3">
+                    <div className="text-accent-orange">⭐</div>
+                    <span className="text-text-secondary text-sm">
+                      Th, 27.03
+                    </span>
+                  </div>
+                  <h3 className="text-lg font-semibold text-text-primary mb-2">
+                    Task
+                  </h3>
+                  <p className="text-text-secondary text-sm">
+                    Examination of major global health issues, including
+                    infectious diseases, non-communicable diseases, and
+                    healthcare disparities.
+                  </p>
+                </div>
+
+                <div className="event-card rotated">
+                  <div className="flex items-start justify-between mb-3">
+                    <div className="text-accent-orange">⭐</div>
+                    <span className="text-text-secondary text-sm">
+                      Fr, 28.03
+                    </span>
+                  </div>
+                  <h3 className="text-lg font-semibold text-text-primary mb-2">
+                    Task
+                  </h3>
+                  <p className="text-text-secondary text-sm">
+                    Importance of teamwork and communication among healthcare
+                    professionals for optimal patient outcomes.
+                  </p>
+                </div>
               </div>
             </div>
           </div>
-
-          <p className="text-sm text-text-tertiary animate-fade-in">
-            Click on the Vite and React logos to learn more about the technology
-            stack
-          </p>
         </div>
-      </main>
+
+        {/* Bottom Toolbar */}
+        <div className="bottom-toolbar">
+          <div className="toolbar-icons">
+            <div className="toolbar-icon">T</div>
+            <div className="toolbar-icon">A</div>
+            <div className="toolbar-icon">🖼️</div>
+            <div className="toolbar-icon">📁</div>
+            <div className="toolbar-icon">⭕</div>
+            <div className="toolbar-icon">😊</div>
+            <div className="toolbar-icon">+</div>
+          </div>
+          <div className="toolbar-icon">🔒</div>
+        </div>
+      </div>
     </div>
   );
 }
